@@ -1,0 +1,69 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #000;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.texto-central {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 1.5rem; /* Ajustado para mejor legibilidad con más texto */
+    font-family: 'Segoe UI', Arial, sans-serif;
+    text-align: center;
+    z-index: 2;
+    text-shadow: 0 2px 8px #e53935, 0 0px 20px #fff;
+    width: 100%; /* Aumentado para ocupar más ancho */
+    max-width: 1300px; /* Aumentado el ancho máximo */
+    background: rgba(0,0,0,0.6);
+    border-radius: 16px;
+    box-shadow: 0 4px 48px #e53935;
+    padding: 16px;
+    word-wrap: break-word; /* Permite que las palabras largas se rompan y pasen a la siguiente línea */
+    max-height: 4000px; /* Aumentado la altura máxima en un 100% desde 600px */
+    overflow-y: auto; /* Añade scroll si el contenido excede la altura máxima */
+}
+
+.contenedor-corazones {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.corazon {
+    width: 50px;
+    height: 50px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="%23e53935" d="M462.3 62.6c-27.8-27.9-81.7-28.4-109.8-.6L256 205.2 159.5 62C131.6 34.3 77.9 34.8 50.1 62.6c-28 27.8-28.5 81.7-.6 109.8l175.1 178.7c10 10.2 23.4 15.9 37.3 15.9 13.8 0 27.2-5.7 37.3-15.9L462.3 172.4c27.8-27.9 28.3-81.8.5-109.8z"/></svg>');
+    background-size: cover;
+    position: absolute;
+    animation: float 5s linear infinite;
+    opacity: 0;
+}
+
+.corazon:nth-child(even) {
+    animation-duration: 7s;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh) translateX(calc(var(--random) * 100%)) rotate(360deg);
+        opacity: 0;
+    }
+}
